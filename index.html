@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Defense</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="ui-overlay">
+            <header>
+                <h1>NEON DEFENSE</h1>
+                <div class="stats">
+                    <div class="stat-box">
+                        <span class="label">WAVE</span>
+                        <span id="wave-display" class="value">1</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">LIVES</span>
+                        <span id="lives-display" class="value">20</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">CREDITS</span>
+                        <span id="money-display" class="value">100</span>
+                    </div>
+                    <div id="speed-controls">
+                        <span class="label">SPEED</span>
+                        <div class="speed-buttons">
+                            <button id="speed-1x" class="speed-btn active" data-speed="1">1x</button>
+                            <button id="speed-2x" class="speed-btn" data-speed="2">2x</button>
+                            <button id="speed-3x" class="speed-btn" data-speed="3">3x</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div id="game-controls">
+                <button id="start-wave-btn" class="glow-btn">START WAVE</button>
+            </div>
+
+            <div id="build-menu">
+                <div class="tower-card" data-type="blaster" onclick="selectTower('blaster')">
+                    <div class="icon blaster-icon"></div>
+                    <span class="name">BLASTER</span>
+                    <span class="cost">50</span>
+                </div>
+                <div class="tower-card" data-type="cannon" onclick="selectTower('cannon')">
+                    <div class="icon cannon-icon"></div>
+                    <span class="name">CANNON</span>
+                    <span class="cost">100</span>
+                </div>
+                <div class="tower-card" data-type="sniper" onclick="selectTower('sniper')">
+                    <div class="icon sniper-icon"></div>
+                    <span class="name">SNIPER</span>
+                    <span class="cost">150</span>
+                </div>
+            </div>
+            
+            <div id="selection-panel" class="hidden">
+                 <h3>UNIT DETAILS</h3>
+                 <div id="unit-info"></div>
+                 <button id="upgrade-btn" class="glow-btn small">UPGRADE (<span id="upgrade-cost">0</span>)</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

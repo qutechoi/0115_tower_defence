@@ -1,0 +1,233 @@
+:root {
+    --bg-color: #0b0c10;
+    --primary-color: #66fcf1;
+    --secondary-color: #45a29e;
+    --accent-color: #c5c6c7;
+    --text-color: #ffffff;
+    --neon-blue: #00f3ff;
+    --neon-pink: #ff00ff;
+    --neon-green: #0aff00;
+    --glass-bg: rgba(11, 12, 16, 0.7);
+    --glass-border: rgba(102, 252, 241, 0.3);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    user-select: none;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+    border: 1px solid var(--secondary-color);
+    background: radial-gradient(circle at center, #1a1b20 0%, #000000 100%);
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas where needed */
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    pointer-events: auto;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+    margin: 0;
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.label {
+    font-size: 10px;
+    color: var(--secondary-color);
+    letter-spacing: 1px;
+}
+
+.value {
+    font-size: 24px;
+    font-weight: 500;
+    text-shadow: 0 0 5px var(--text-color);
+}
+
+#game-controls {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    pointer-events: auto;
+}
+
+.glow-btn {
+    background: transparent;
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 12px 30px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+.glow-btn:hover {
+    background: var(--neon-blue);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+#build-menu {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    pointer-events: auto;
+    background: var(--glass-bg);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+.tower-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    width: 80px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.tower-card:hover {
+    background: rgba(102, 252, 241, 0.1);
+    border-color: var(--secondary-color);
+}
+
+.tower-card.selected {
+    border-color: var(--neon-blue);
+    background: rgba(0, 243, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0,243,255, 0.3);
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 5px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.blaster-icon { background-color: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); }
+.cannon-icon { background-color: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
+.sniper-icon { background-color: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+
+.cost {
+    font-size: 12px;
+    color: var(--accent-color);
+}
+
+#selection-panel {
+    position: absolute;
+    bottom: 150px; /* Above build menu approximately */
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--glass-bg);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--neon-blue);
+    color: white;
+    text-align: center;
+    pointer-events: auto;
+    min-width: 200px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.small {
+    padding: 5px 15px;
+    font-size: 12px;
+}
+
+/* Speed Controls */
+#speed-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.speed-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.speed-btn {
+    background: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--accent-color);
+    padding: 6px 12px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    min-width: 45px;
+}
+
+.speed-btn:hover {
+    background: rgba(102, 252, 241, 0.1);
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+}
+
+.speed-btn.active {
+    background: var(--neon-blue);
+    color: var(--bg-color);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+}
